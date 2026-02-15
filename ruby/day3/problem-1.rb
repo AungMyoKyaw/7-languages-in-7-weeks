@@ -4,52 +4,70 @@
 
 class CsvRow
   attr_accessor :headers, :row
-  def  initialize (headers,row)
+
+  def initialize(headers, row)
     @headers = headers
     @row = row
   end
 
-  def method_missing name, *args
-    row[headers.index(name.to_s)]
+  def method_missing(name, *_args)
+    index = headers.index(name.to_s)
+    return nil unless index
+
+    row[index]
+  end
+
+  def respond_to_missing?(name, include_private = false)
+    headers.include?(name.to_s) || super
   end
 end
 
 module ActsAsCsv
   def self.included(base)
-    base.extend ClassMethods
+    base.extend(ClassMethods)
   end
 
   module ClassMethods
     def acts_as_csv
-      include InstanceMethods
+      include(InstanceMethods)
     end
-
   end
+
   module InstanceMethods
-    def read
-      @csv_contents = []
-      filename = self.class.to_s.downcase + '.txt'
-      file = File.new(filename)
-      @headers = file.gets.chomp.split(', ')
-      file.each do |row|
-        @csv_contents << CsvRow.new(headers,row.chomp.split(', '))
-      end
-    end
-    def each &block
-      @csv_contents.each &block 
-    end
     attr_accessor :headers, :csv_contents
+
     def initialize
       read
+    end
+
+    def read
+      @csv_contents = []
+      filename = "#{self.class.to_s.downcase}.txt"
+
+      unless File.exist?(filename)
+        warn "File not found: #{filename}"
+        return
+      end
+
+      File.open(filename, "r") do |file|
+        @headers = file.gets.chomp.split(", ")
+        file.each_line do |row|
+          @csv_contents << CsvRow.new(headers, row.chomp.split(", "))
+        end
+      end
+    end
+
+    def each(&block)
+      @csv_contents.each(&block)
     end
   end
 end
 
-class RubyCsv # no inheritance! You can mix it in
-  include ActsAsCsv
+class RubyCsv
+  include(ActsAsCsv)
   acts_as_csv
 end
 
 csv = RubyCsv.new
-csv.each {|row| puts row.Name}
-csv.each {|row| puts row.Github}
+csv.each { |row| puts row.Name }
+csv.each { |row| puts row.Github }

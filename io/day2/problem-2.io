@@ -1,13 +1,18 @@
-/* How would you change / to return 0 if the denominator is zero? */
-"Before => " println
-(1/0) println
+# Add a slot called myAverage to a list that computes the average of
+# all the numbers in a list.
+# Bonus: Raise an Io exception if any item in the list is not a number.
 
-Number orignal := Number getSlot("/")
+List myAverage := method(
+  if(self size == 0, return 0)
 
-Number / = method(
-    den,
-    if(den==0, 0, orignal(den))
-    ) 
+  self foreach(value,
+    if(value isKindOf(Number) not,
+      Exception raise("List contains non-numeric value: #{value}")
+    )
+  )
 
-  "After => " println
-  (1/0) println
+  self sum / self size
+)
+
+list() myAverage println
+list(1, 2, 3, 4, 5, 6, 7, 8, 9, 10) myAverage println

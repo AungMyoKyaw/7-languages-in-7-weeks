@@ -1,17 +1,15 @@
-/* Write a program to add up all of the numbers in a two-dimensional */
-/* array */
+# Write a program to add up all of the numbers in a two-dimensional array
 
 array := list(
-           list(1, 2),
-           list(3, 4),
-           list(5, 6),
-           list(7, 8),
-           list(9, 10)
-           )
+  list(1, 2),
+  list(3, 4),
+  list(5, 6),
+  list(7, 8),
+  list(9, 10)
+)
 
-sum := method(
-    array,
-    array flatten reduce(+)
-    )
+sum := method(arr,
+  arr flatten reduce(+)
+)
 
 sum(array) println

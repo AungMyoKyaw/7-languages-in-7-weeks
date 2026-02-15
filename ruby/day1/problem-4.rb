@@ -1,12 +1,18 @@
-# Print the string “This is sentence number 1,” where the number 1
-# changes from 1 to 10.
+# Write a program that picks a random number. Let a player guess the
+# number, telling the player whether the guess is too low or too high.
 
-def print
-  count = 1
-  while count <= 10
-    puts  "This is sentence number #{count},"
-    count += 1
+def guess_number
+  puts "Guess my number (1-1000) >> "
+  target_number = rand(1..1000)
+  user_guess = gets.to_i
+
+  if user_guess > target_number
+    puts "TOO HIGH"
+  elsif user_guess < target_number
+    puts "TOO LOW"
+  else
+    puts "CORRECT! The number was #{target_number}"
   end
 end
 
-print()
+guess_number
