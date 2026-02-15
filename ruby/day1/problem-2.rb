@@ -1,9 +1,7 @@
-# For the string “Hello, Ruby,” find the index of the word “Ruby.”
+# Print the string "Hello, world."
 
-def indexOfRuby
-  string = "Hello, Ruby,"
-  index = string.index("Ruby")
-  puts "#{index}"
+def say_hello_world
+  puts "Hello World"
 end
 
-indexOfRuby()
+say_hello_world

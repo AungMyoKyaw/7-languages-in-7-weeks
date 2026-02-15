@@ -1,36 +1,17 @@
-# The Tree class was interesting, but it did not allow you to specify
-# a new tree with a clean user interface. Let the initializer accept a
-# nested structure with hashes and arrays. You should be able to
-# specify a tree like this: 
-# {’grandpa’ => { ’dad’ => {’child 1’ => {}, ’child 2’ => {} }, ’uncle’ => {’child 3’ => {}, ’child 4’ => {} } } }
+# Write a simple grep that will print the lines of a file having any
+# occurrences of a phrase anywhere in that line. You will need to do
+# a simple regular expression match and read lines from a file. (This
+# is surprisingly simple in Ruby.) If you want, include line numbers.
 
-class Tree
-  attr_accessor :node_name,:childern
-  def initialize(tree)
-    @node_name = tree.keys
-    @childern =  Array.new
-    tree.each_value { |val| childern.push(val) }
-  end
-  def visit_all(&block)
-    visit &block
-    childern.each {|c| Tree.new(c).visit_all &block}
-  end
-  def visit(&block)
-    block.call self
+def search_file
+  return unless ARGV[1]
+
+  keyword = ARGV[1]
+  regex = /#{Regexp.escape(keyword)}/i
+
+  ARGF.each_with_index do |line, index|
+    puts "#{index + 1}\u2714\uFE0E #{line}" if regex.match?(line)
   end
 end
 
-ruby_tree = Tree.new(
-  { 
-    :grandpa => { 
-      :dad => {:child_1 => {}, :child_2 => {} }, 
-      :uncle => {:child_3 => {}, :child_4 => {} } 
-    } 
-  }
-)
-
-puts 'visit'
-ruby_tree.visit {|node| puts node.node_name}
-
-puts 'visit_all'
-ruby_tree.visit_all {|node| puts node.node_name}
+search_file
